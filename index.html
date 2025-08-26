@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미덕 동시 쓰기</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8f8;
+      color: #333;
+      padding: 2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    textarea, select, input[type="date"], input[type="text"] {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 1.5rem;
+      background-color: #ff91a4;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .poem {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #fff0f3;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌸 미덕 동시 쓰기 🌸</h1>
+
+  <label for="date">📅 날짜</label>
+  <input type="date" id="date" />
+
+  <label for="event">1️⃣ 어떤 일이 있었나요?</label>
+  <textarea id="event" rows="2" placeholder="예: 친구가 내 연필을 실수로 가져갔어요"></textarea>
+
+  <label for="feeling">2️⃣ 그때 어떤 마음이 들었나요?</label>
+  <textarea id="feeling" rows="2" placeholder="예: 속상하고 말하기 어려웠어요"></textarea>
+
+  <label for="virtue">3️⃣ 바라는 미덕은 무엇인가요?</label>
+  <select id="virtue">
+    <option value="친절">친절</option>
+    <option value="용기">용기</option>
+    <option value="배려">배려</option>
+    <option value="정직">정직</option>
+    <option value="관용">관용</option>
+    <option value="존중">존중</option>
+    <option value="책임감">책임감</option>
+    <option value="이해">이해</option>
+    <option value="사려">사려</option>
+    <option value="신뢰">신뢰</option>
+  </select>
+
+  <button onclick="showSentenceInput()">📝 2줄 문장 쓰기</button>
+
+  <div id="sentenceSection" class="hidden">
+    <label for="sentence1">✍️ 문장 1</label>
+    <textarea id="sentence1" rows="3" placeholder="예: 그날, 친구가 연필을 가져갔어요. 나는 속상했어요."></textarea>
+
+    <label for="sentence2">✍️ 문장 2</label>
+    <textarea id="sentence2" rows="3" placeholder="예: 이제 친절의 씨앗을 심어요. 함께 자라나요."></textarea>
+
+    <label for="emoji">🎨 어울리는 이모티콘을 골라보세요</label>
+    <select id="emoji">
+      <option value="🌱">🌱</option>
+      <option value="🌼">🌼</option>
+      <option value="💖">💖</option>
+      <option value="🌈">🌈</option>
+      <option value="🐞">🐞</option>
+      <option value="🦋">🦋</option>
+      <option value="🍀">🍀</option>
+      <option value="🌟">🌟</option>
+      <option value="🐣">🐣</option>
+      <option value="🌸">🌸</option>
+      <option value="🫧">🫧</option>
+      <option value="🎈">🎈</option>
+    </select>
+
+    <label for="poemTitle">📌 동시 제목</label>
+    <input type="text" id="poemTitle" placeholder="예: 배려의 꽃이 피었어요" />
+
+    <label for="poemAuthor">✍️ 작가 이름</label>
+    <input type="text" id="poemAuthor" placeholder="예: 초등 3학년 민준이" />
+
+    <label for="poemInput">🌸 동시 내용을 써보세요</label>
+    <textarea id="poemInput" rows="6" placeholder="문장 1과 2를 참고해 자유롭게 동시를 써보세요."></textarea>
+
+    <button onclick="showPoem()">✏️ 동시 완성</button>
+  </div>
+
+  <div class="poem" id="poemOutput"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("date").value = today;
+    });
+
+    function showSentenceInput() {
+      document.getElementById("sentenceSection").classList.remove("hidden");
+    }
+
+    function showPoem() {
+      const poemTitle = document.getElementById("poemTitle").value;
+      const poemAuthor = document.getElementById("poemAuthor").value;
+      const poem = document.getElementById("poemInput").value;
+      const emoji = document.getElementById("emoji").value;
+      const date = document.getElementById("date").value;
+
+      const fullPoem = `${emoji} ${date}의 동시\n\n제목: ${poemTitle}\n작가: ${poemAuthor}\n\n${poem}`;
+      document.getElementById("poemOutput").innerText = fullPoem;
+    }
+  </script>
+</body>
+</html>
